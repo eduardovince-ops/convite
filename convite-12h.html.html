@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Convite - José Heitor 4 anos</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Space+Mono:wght@400;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --jungle-deep: #1B3424;
+    --jungle-mid: #2A4D33;
+    --leaf: #6B9E5E;
+    --leaf-light: #8FBF7E;
+    --bone: #F2E9D5;
+    --bone-light: #FAF5EC;
+    --clay: #C9702B;
+    --clay-dark: #9C4E1D;
+    --ink: #2A2018;
+    --shadow: rgba(15, 25, 12, 0.5);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    width: 100%; height: 100%;
+    overflow: hidden;
+    font-family: 'Nunito', sans-serif;
+    color: var(--ink);
+    background: var(--jungle-deep);
+  }
+
+  /* ====== SCENE: EGG SCREEN ====== */
+  .scene-egg {
+    position: fixed; inset: 0;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    background: radial-gradient(ellipse at 50% 60%, #2A4D33 0%, #1B3424 70%);
+    z-index: 10;
+    transition: opacity 0.6s ease, transform 0.6s ease;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+  }
+  .scene-egg.cracked {
+    opacity: 0;
+    transform: scale(1.1);
+    pointer-events: none;
+  }
+
+  /* floating leaves background */
+  .scene-egg::before, .scene-egg::after {
+    content: '🌿';
+    position: absolute;
+    font-size: 48px;
+    opacity: 0.15;
+    animation: float 6s ease-in-out infinite;
+  }
+  .scene-egg::before { top: 12%; left: 10%; animation-delay: -2s; }
+  .scene-egg::after { bottom: 15%; right: 8%; font-size: 36px; animation-delay: -4s; }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-12px) rotate(5deg); }
+  }
+
+  /* egg container */
+  .egg-wrapper {
+    position: relative;
+    width: 200px; height: 260px;
+    animation: egg-breathe 3s ease-in-out infinite;
+  }
+
+  @keyframes egg-breathe {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.03); }
+  }
+
+  .scene-egg.cracked .egg-wrapper { animation: none; }
+
+  .egg-half {
+    position: absolute;
+    width: 100%; height: 100%;
+    transition: transform 0.5s cubic-bezier(0.55, 0, 0.1, 1), opacity 0.4s ease;
+  }
+
+  .scene-egg.cracked .egg-top {
+    transform: translateY(-50px) rotate(-12deg);
+    opacity: 0;
+  }
+  .scene-egg.cracked .egg-bottom {
+    transform: translateY(50px) rotate(8deg);
+    opacity: 0;
+  }
+
+  /* crack line (appears on click before full open) */
+  .crack-line {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 0; height: 0;
+    opacity: 0;
+    z-index: 3;
+  }
+
+  .scene-egg.cracking .crack-line {
+    opacity: 1;
+  }
+
+  /* egg glow pulse on hover */
+  .egg-glow {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 220px; height: 280px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse, rgba(107,158,94,0.2) 0%, transparent 70%);
+    animation: glow-pulse 2.5s ease-in-out infinite;
+  }
+
+  @keyframes glow-pulse {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.5; }
+    50% { transform: translate(-50%, -50%) scale(1.15); opacity: 1; }
+  }
+
+  .tap-hint {
+    margin-top: 36px;
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--leaf-light);
+    opacity: 0.8;
+    animation: hint-pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes hint-pulse {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+  }
+
+  .scene-egg .title-above {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--leaf);
+    opacity: 0.7;
+    margin-bottom: 24px;
+  }
+
+  /* footprints trail */
+  .footprints-trail {
+    position: absolute;
+    bottom: 8%;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 18px;
+    opacity: 0.15;
+  }
+  .footprints-trail span {
+    font-size: 18px;
+    color: var(--leaf);
+  }
+  .footprints-trail span:nth-child(odd) { transform: rotate(-15deg); }
+  .footprints-trail span:nth-child(even) { transform: rotate(15deg) translateY(-4px); }
+
+  /* ====== SCENE: CARD ====== */
+  .scene-card {
+    position: fixed; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    padding: 20px;
+    background: radial-gradient(ellipse at 50% 40%, #2A4D33 0%, #1B3424 80%);
+    opacity: 0;
+    transform: scale(0.95);
+    transition: opacity 0.8s ease 0.3s, transform 0.8s ease 0.3s;
+    pointer-events: none;
+    overflow-y: auto;
+  }
+  .scene-card.visible {
+    opacity: 1;
+    transform: scale(1);
+    pointer-events: auto;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 400px;
+    background: var(--bone);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.5), 0 0 0 1px rgba(0,0,0,0.06);
+    animation: card-entrance 0.8s ease 0.5s both;
+  }
+
+  @keyframes card-entrance {
+    from { transform: translateY(30px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+
+  /* canopy header */
+  .canopy {
+    position: relative;
+    padding: 28px 24px 20px;
+    background: linear-gradient(170deg, var(--jungle-deep) 0%, var(--jungle-mid) 100%);
+    text-align: center;
+    overflow: hidden;
+  }
+
+  .canopy::before {
+    content: '';
+    position: absolute;
+    bottom: -2px; left: 0; right: 0;
+    height: 40px;
+    background: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0,40 L0,20 Q20,0 40,20 Q60,0 80,20 Q100,0 120,20 Q140,0 160,20 Q180,0 200,20 Q220,0 240,20 Q260,0 280,20 Q300,0 320,20 Q340,0 360,20 Q380,0 400,20 L400,40 Z' fill='%23F2E9D5'/%3E%3C/svg%3E") center bottom / 100% 100% no-repeat;
+    z-index: 2;
+  }
+
+  .canopy .badge {
+    display: inline-block;
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--bone);
+    border: 1.2px solid rgba(242,233,213,0.4);
+    border-radius: 999px;
+    padding: 4px 14px;
+    margin-bottom: 14px;
+  }
+
+  .canopy .discovery {
+    font-family: 'Baloo 2', sans-serif;
+    font-weight: 800;
+    font-size: 20px;
+    line-height: 1.25;
+    color: var(--bone);
+    max-width: 300px;
+    margin: 0 auto;
+  }
+
+  .canopy .discovery em {
+    font-style: normal;
+    color: var(--clay);
+  }
+
+  /* dino icon between canopy and body */
+  .dino-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: -6px auto 0;
+    position: relative;
+    z-index: 3;
+    font-size: 44px;
+    filter: drop-shadow(0 2px 6px rgba(0,0,0,0.15));
+  }
+
+  /* card body */
+  .card-body {
+    padding: 10px 26px 28px;
+    text-align: center;
+  }
+
+  .species-name {
+    font-family: 'Baloo 2', sans-serif;
+    font-weight: 800;
+    font-size: 40px;
+    line-height: 1.05;
+    color: var(--clay);
+    margin: 6px 0 2px;
+  }
+
+  .species-sub {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--jungle-mid);
+    margin-bottom: 20px;
+  }
+
+  .divider {
+    width: 50px; height: 3px;
+    background: var(--leaf);
+    border-radius: 3px;
+    margin: 0 auto 20px;
+  }
+
+  /* info rows */
+  .info-box {
+    background: var(--bone-light);
+    border: 1.5px dashed var(--leaf);
+    border-radius: 16px;
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 22px;
+    text-align: left;
+  }
+
+  .info-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .info-icon {
+    flex-shrink: 0;
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    background: var(--jungle-mid);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+
+  .info-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--clay-dark);
+    margin-bottom: 2px;
+  }
+
+  .info-value {
+    font-weight: 700;
+    font-size: 16px;
+    color: var(--ink);
+    line-height: 1.35;
+  }
+
+  .cta-text {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--jungle-mid);
+    line-height: 1.6;
+    max-width: 310px;
+    margin: 0 auto 16px;
+  }
+
+  .footer-stamp {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--leaf);
+    opacity: 0.7;
+    padding-top: 4px;
+  }
+
+  /* particles on crack */
+  .particle {
+    position: fixed;
+    width: 8px; height: 8px;
+    border-radius: 2px;
+    background: var(--bone);
+    pointer-events: none;
+    z-index: 20;
+    animation: particle-fly 0.8s ease-out forwards;
+  }
+
+  @keyframes particle-fly {
+    0% { transform: translate(0,0) rotate(0deg) scale(1); opacity: 1; }
+    100% { opacity: 0; }
+  }
+
+  /* reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- SCREEN 1: EGG -->
+<div class="scene-egg" id="sceneEgg" onclick="crackEgg()">
+  <div class="title-above">Expedição Especial</div>
+  <div class="egg-wrapper">
+    <div class="egg-glow"></div>
+    <!-- Top half of egg -->
+    <svg class="egg-half egg-top" viewBox="0 0 200 260">
+      <defs>
+        <linearGradient id="eggGrad" x1="0" y1="0" x2="0.3" y2="1">
+          <stop offset="0%" stop-color="#FAF5EC"/>
+          <stop offset="100%" stop-color="#E8DCC4"/>
+        </linearGradient>
+      </defs>
+      <clipPath id="topClip">
+        <rect x="0" y="0" width="200" height="135"/>
+      </clipPath>
+      <g clip-path="url(#topClip)">
+        <ellipse cx="100" cy="138" rx="82" ry="110" fill="url(#eggGrad)" stroke="#C9B896" stroke-width="2"/>
+        <ellipse cx="75" cy="70" rx="20" ry="35" fill="rgba(255,255,255,0.15)" transform="rotate(-15, 75, 70)"/>
+      </g>
+      <!-- Zigzag crack line at bottom of top half -->
+      <polyline points="18,130 35,120 50,135 68,118 85,132 100,115 115,130 130,118 148,135 165,122 182,130"
+        fill="none" stroke="#C9B896" stroke-width="2.5" stroke-linecap="round"/>
+    </svg>
+    <!-- Bottom half of egg -->
+    <svg class="egg-half egg-bottom" viewBox="0 0 200 260">
+      <defs>
+        <linearGradient id="eggGrad2" x1="0" y1="0" x2="0.3" y2="1">
+          <stop offset="0%" stop-color="#FAF5EC"/>
+          <stop offset="100%" stop-color="#E8DCC4"/>
+        </linearGradient>
+      </defs>
+      <clipPath id="bottomClip">
+        <rect x="0" y="130" width="200" height="130"/>
+      </clipPath>
+      <g clip-path="url(#bottomClip)">
+        <ellipse cx="100" cy="138" rx="82" ry="110" fill="url(#eggGrad2)" stroke="#C9B896" stroke-width="2"/>
+      </g>
+      <!-- Zigzag crack line at top of bottom half -->
+      <polyline points="18,130 35,120 50,135 68,118 85,132 100,115 115,130 130,118 148,135 165,122 182,130"
+        fill="none" stroke="#C9B896" stroke-width="2.5" stroke-linecap="round"/>
+      <!-- Spots on egg -->
+      <circle cx="80" cy="190" r="10" fill="rgba(107,158,94,0.15)"/>
+      <circle cx="130" cy="170" r="7" fill="rgba(107,158,94,0.1)"/>
+      <circle cx="105" cy="210" r="6" fill="rgba(107,158,94,0.12)"/>
+    </svg>
+  </div>
+  <div class="tap-hint">Toque para descobrir</div>
+  <div class="footprints-trail">
+    <span>🦶</span><span>🦶</span><span>🦶</span><span>🦶</span><span>🦶</span>
+  </div>
+</div>
+
+<!-- SCREEN 2: INVITATION CARD -->
+<div class="scene-card" id="sceneCard">
+  <div class="card">
+    <div class="canopy">
+      <div class="badge">Achado Raro &middot; Vale dos Dinossauros</div>
+      <div class="discovery"><em>4 anos</em> de uma das maiores descobertas do Vale dos Dinossauros.</div>
+    </div>
+
+    <div class="dino-icon">🦕</div>
+
+    <div class="card-body">
+      <div class="species-name">José Heitor</div>
+      <div class="species-sub">Espécime Nº 04 &middot; Catalogado</div>
+      <div class="divider"></div>
+
+      <div class="info-box">
+        <div class="info-row">
+          <div class="info-icon">📅</div>
+          <div>
+            <div class="info-label">Data e Horário</div>
+            <div class="info-value">02 de agosto &middot; 12h</div>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon">📍</div>
+          <div>
+            <div class="info-label">Local da Escavação</div>
+            <div class="info-value">Rua Luiz Siegmann, 160<br>Jardim Lindóia</div>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon">🎒</div>
+          <div>
+            <div class="info-label">Traje</div>
+            <div class="info-value">Exploradores e paleontólogos são bem-vindos</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cta-text">Confirme presença da sua equipe de campo — a caça aos ovos começa pontualmente!</div>
+      <div class="footer-stamp">🦖 Expedição Jurássica 2026 🦖</div>
+    </div>
+  </div>
+</div>
+
+<script>
+  let cracked = false;
+
+  function spawnParticles(x, y) {
+    const colors = ['#F2E9D5','#E8DCC4','#C9B896','#6B9E5E','#C9702B'];
+    for (let i = 0; i < 18; i++) {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      const angle = (Math.PI * 2 * i) / 18 + (Math.random() - 0.5) * 0.5;
+      const dist = 60 + Math.random() * 100;
+      const dx = Math.cos(angle) * dist;
+      const dy = Math.sin(angle) * dist;
+      const size = 4 + Math.random() * 8;
+      p.style.left = x + 'px';
+      p.style.top = y + 'px';
+      p.style.width = size + 'px';
+      p.style.height = size + 'px';
+      p.style.background = colors[Math.floor(Math.random() * colors.length)];
+      p.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+      p.style.setProperty('animation-name', 'particle-fly');
+      const kf = `@keyframes pf${i}{0%{transform:translate(0,0) rotate(0deg) scale(1);opacity:1}100%{transform:translate(${dx}px,${dy}px) rotate(${Math.random()*360}deg) scale(0);opacity:0}}`;
+      const style = document.createElement('style');
+      style.textContent = kf;
+      document.head.appendChild(style);
+      p.style.animationName = `pf${i}`;
+      p.style.animationDuration = (0.5 + Math.random() * 0.4) + 's';
+      p.style.animationTimingFunction = 'ease-out';
+      p.style.animationFillMode = 'forwards';
+      document.body.appendChild(p);
+      setTimeout(() => p.remove(), 1000);
+      setTimeout(() => style.remove(), 1200);
+    }
+  }
+
+  function crackEgg() {
+    if (cracked) return;
+    cracked = true;
+
+    const egg = document.getElementById('sceneEgg');
+    const card = document.getElementById('sceneCard');
+    const rect = egg.querySelector('.egg-wrapper').getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+
+    spawnParticles(cx, cy);
+
+    egg.classList.add('cracked');
+
+    setTimeout(() => {
+      card.classList.add('visible');
+    }, 350);
+  }
+</script>
+</body>
+</html>
